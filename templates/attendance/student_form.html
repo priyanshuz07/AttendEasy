@@ -1,0 +1,27 @@
+{% extends "attendance/layout.html" %}
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} student · AttendEasy{% endblock %}
+{% block section %}Students{% endblock %}
+{% block content %}
+  <a class="text-link back-link" href="{% url 'attendance:students' %}">
+    <span class="icon" aria-hidden="true">arrow_back</span> Back to students
+  </a>
+  <div class="page-heading">
+    <div>
+      <h1>{% if student %}Edit{% else %}Add{% endif %} student</h1>
+      {% if student %}<p>{{ student.name }} · {{ student.roll_number }}</p>{% endif %}
+    </div>
+  </div>
+  <form class="panel form-card" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="student-fields">
+      {% include "attendance/field.html" with field=form.name only %}
+      {% include "attendance/field.html" with field=form.roll_number only %}
+      {% include "attendance/field.html" with field=form.class_name only %}
+    </div>
+    <div class="form-actions">
+      <a class="button button-secondary" href="{% url 'attendance:students' %}">Cancel</a>
+      <button class="button button-primary" type="submit">{% if student %}Save changes{% else %}Add student{% endif %}</button>
+    </div>
+  </form>
+{% endblock %}

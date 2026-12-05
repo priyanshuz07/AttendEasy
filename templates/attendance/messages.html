@@ -1,0 +1,10 @@
+{% if messages %}
+  <ul class="messages" aria-label="Notifications">
+    {% for message in messages %}
+      <li class="message {{ message.tags }}" role="status">
+        <span class="icon" aria-hidden="true">check</span>
+        <span>{{ message }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

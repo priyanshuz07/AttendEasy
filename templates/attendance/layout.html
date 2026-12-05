@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block body %}
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'attendance:dashboard' %}">
+        <span class="brand-mark"><span class="icon" aria-hidden="true">checklist</span></span>
+        <span class="brand-copy">
+          <span class="brand-name">AttendEasy</span>
+          <span class="brand-caption">Teacher portal</span>
+        </span>
+      </a>
+      {% with page=request.resolver_match.url_name %}
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav-link{% if page == 'dashboard' %} is-active{% endif %}" {% if page == 'dashboard' %}aria-current="page"{% endif %} href="{% url 'attendance:dashboard' %}">
+            <span class="icon" aria-hidden="true">grid_view</span> Overview
+          </a>
+          <a class="nav-link{% if page == 'students' or page == 'student_add' or page == 'student_edit' or page == 'student_delete' %} is-active{% endif %}" {% if page == 'students' %}aria-current="page"{% endif %} href="{% url 'attendance:students' %}">
+            <span class="icon" aria-hidden="true">group</span> Students
+          </a>
+          <a class="nav-link{% if page == 'subjects' %} is-active{% endif %}" {% if page == 'subjects' %}aria-current="page"{% endif %} href="{% url 'attendance:subjects' %}">
+            <span class="icon" aria-hidden="true">subject</span> Subjects
+          </a>
+          <a class="nav-link{% if page == 'mark' %} is-active{% endif %}" {% if page == 'mark' %}aria-current="page"{% endif %} href="{% url 'attendance:mark' %}">
+            <span class="icon" aria-hidden="true">event_available</span> Mark attendance
+          </a>
+          <a class="nav-link{% if page == 'records' %} is-active{% endif %}" {% if page == 'records' %}aria-current="page"{% endif %} href="{% url 'attendance:records' %}">
+            <span class="icon" aria-hidden="true">history</span> Attendance records
+          </a>
+        </nav>
+      {% endwith %}
+      <div class="sidebar-account">
+        <div class="account-avatar" aria-hidden="true">{{ user.get_username|slice:":1"|upper }}</div>
+        <div class="account-copy">
+          <span class="account-name" title="{{ user.get_username }}">{{ user.get_username }}</span>
+          <span class="account-role">Teacher</span>
+        </div>
+        <form method="post" action="{% url 'attendance:logout' %}">
+          {% csrf_token %}
+          <button class="logout-button" type="submit" aria-label="Sign out" title="Sign out">
+            <span class="icon" aria-hidden="true">logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="workspace-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-root">Workspace</span>
+          <span class="icon breadcrumb-chevron" aria-hidden="true">chevron_right</span>
+          <span class="breadcrumb-current">{% block section %}Overview{% endblock %}</span>
+        </div>
+        <div class="header-date">
+          <span class="icon" aria-hidden="true">calendar_today</span>
+          <time datetime="{% now 'Y-m-d' %}">{% now "D, j M Y" %}</time>
+        </div>
+      </header>
+      <main class="main-content" id="main-content">
+        {% include "attendance/messages.html" %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+{% endblock %}

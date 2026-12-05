@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e37">
+  <link rel="icon" type="image/png" href="{% static 'attendance/favicon.png' %}">
+  <title>{% block title %}AttendEasy{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'attendance/portal.css' %}">
+  <script src="{% static 'attendance/portal.js' %}" defer></script>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>

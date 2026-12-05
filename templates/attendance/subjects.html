@@ -1,0 +1,66 @@
+{% extends "attendance/layout.html" %}
+{% block title %}Subjects · AttendEasy{% endblock %}
+{% block section %}Subjects{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <h1>Subjects</h1>
+      <p>Add the subjects you take attendance for.</p>
+    </div>
+  </div>
+
+  <div class="subject-grid">
+    <section class="panel" aria-labelledby="subject-list-title">
+      <div class="panel-heading">
+        <h2 id="subject-list-title">Subject list <span class="heading-count">{{ subjects|length }}</span></h2>
+      </div>
+      {% if subjects %}
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Subject name</th>
+                <th scope="col" class="numeric">Marks recorded</th>
+                <th scope="col" class="actions-column">Records</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for subject in subjects %}
+                <tr>
+                  <th scope="row">
+                    <div class="student-cell">
+                      <span class="tile-icon {% cycle 'tile-blue' 'tile-violet' 'tile-teal' %}"><span class="icon" aria-hidden="true">subject</span></span>
+                      {{ subject.name }}
+                    </div>
+                  </th>
+                  <td class="numeric">{{ subject.recorded }}</td>
+                  <td class="actions-column">
+                    <a class="icon-button" href="{% url 'attendance:records' %}?subject={{ subject.pk }}" aria-label="View records for {{ subject.name }}" title="View records">
+                      <span class="icon" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <span class="empty-icon"><span class="icon" aria-hidden="true">subject</span></span>
+          <h3>No subjects yet</h3>
+          <p>Add a subject to make it available on the attendance sheet.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <form class="panel form-card subject-form" method="post" aria-labelledby="subject-form-title">
+      {% csrf_token %}
+      <h2 id="subject-form-title">Add subject</h2>
+      {{ form.non_field_errors }}
+      {% include "attendance/field.html" with field=form.name only %}
+      <button class="button button-primary" type="submit">
+        <span class="icon" aria-hidden="true">add</span> Add subject
+      </button>
+    </form>
+  </div>
+{% endblock %}

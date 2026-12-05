@@ -1,0 +1,26 @@
+{% extends "attendance/layout.html" %}
+{% block title %}Delete student · AttendEasy{% endblock %}
+{% block section %}Students{% endblock %}
+{% block content %}
+  <a class="text-link back-link" href="{% url 'attendance:students' %}">
+    <span class="icon" aria-hidden="true">arrow_back</span> Back to students
+  </a>
+  <div class="page-heading">
+    <h1>Delete student</h1>
+  </div>
+  <form class="panel form-card" method="post">
+    {% csrf_token %}
+    <div class="delete-details">
+      <span class="tile-icon tile-red"><span class="icon" aria-hidden="true">delete</span></span>
+      <div>
+        <h2>{{ student.name }}</h2>
+        <p>{{ student.roll_number }} · {{ student.class_name }}</p>
+      </div>
+    </div>
+    <p>Deleting this student permanently removes their attendance records.</p>
+    <div class="form-actions">
+      <a class="button button-secondary" href="{% url 'attendance:students' %}">Cancel</a>
+      <button class="button button-danger" type="submit">Delete student</button>
+    </div>
+  </form>
+{% endblock %}

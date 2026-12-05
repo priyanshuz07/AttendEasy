@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Teacher sign in · AttendEasy{% endblock %}
+{% block body %}
+  <main class="login-layout">
+    <section class="login-showcase" aria-label="AttendEasy college attendance portal">
+      <div class="brand">
+        <span class="brand-mark"><span class="icon" aria-hidden="true">checklist</span></span>
+        <span class="brand-copy">
+          <span class="brand-name">AttendEasy</span>
+          <span class="brand-caption">College attendance portal</span>
+        </span>
+      </div>
+
+      <div class="login-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-orbit"></div>
+        <div class="art-sheet">
+          <div class="art-sheet-header">
+            <span class="art-icon"><span class="icon">checklist</span></span>
+            <span class="art-header-lines"><i></i><i></i></span>
+          </div>
+          <div class="art-row">
+            <span class="art-avatar sky"></span><span class="art-line"></span>
+            <span class="art-status yes"><span class="icon">check</span></span>
+          </div>
+          <div class="art-row">
+            <span class="art-avatar lilac"></span><span class="art-line short"></span>
+            <span class="art-status yes"><span class="icon">check</span></span>
+          </div>
+          <div class="art-row">
+            <span class="art-avatar peach"></span><span class="art-line"></span>
+            <span class="art-status no"><span class="icon">close</span></span>
+          </div>
+          <div class="art-row">
+            <span class="art-avatar mint"></span><span class="art-line short"></span>
+            <span class="art-status yes"><span class="icon">check</span></span>
+          </div>
+        </div>
+        <div class="art-calendar"><span class="icon">calendar_today</span></div>
+        <div class="art-check"><span class="icon">check</span></div>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-content">
+        <div class="login-heading">
+          <span class="login-icon"><span class="icon" aria-hidden="true">school</span></span>
+          <h1 id="login-title">Teacher sign in</h1>
+          <p>Sign in with your local teacher account.</p>
+        </div>
+        <form method="post" class="login-form">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          {% include "attendance/field.html" with field=form.username only %}
+          <div class="field">
+            <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            <div class="password-field">
+              {{ form.password }}
+              <button class="password-toggle" type="button" data-password-toggle
+                      aria-controls="{{ form.password.id_for_label }}" aria-label="Show password" hidden>
+                <span class="icon" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            {{ form.password.errors }}
+          </div>
+          <input type="hidden" name="next" value="{{ next }}">
+          <button class="button button-primary login-submit" type="submit">
+            Sign in <span class="icon" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+        <p class="login-help">First time here? Create a teacher account using the setup steps in the README.</p>
+      </div>
+    </section>
+  </main>
+{% endblock %}
